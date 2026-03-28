@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+.dark {
+  --page-bg: #09090b;
+  --surface: #121214;
+  --surface-hover: #18181b;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.1);
+  --foreground: #fafafa;
+  --muted: #71717a;
+  --muted-foreground: #a1a1aa;
+  --accent: #f7931a;
+  --accent-muted: rgba(247, 147, 26, 0.12);
+  --positive: #34d399;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--page-bg);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: var(--page-bg);
+  color: var(--foreground);
+  font-feature-settings: "ss01" on, "cv02" on;
+}
+
+@keyframes balance-usd-glow {
+  0% {
+    background-color: transparent;
+  }
+  40% {
+    background-color: var(--accent-muted);
+  }
+  100% {
+    background-color: transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.balance-usd-pulse {
+  animation: balance-usd-glow 0.7s ease-out;
 }
